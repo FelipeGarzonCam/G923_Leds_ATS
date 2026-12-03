@@ -2,7 +2,7 @@
 
 **[English](README.md)** · Español
 
-Plugin de telemetría para **American Truck Simulator** que usa los 5 LEDs del volante **Logitech G923** como luces de aviso.
+Plugin de telemetría para **American Truck Simulator** que usa los 10 LEDs de revoluciones del volante **Logitech G923** como luces de aviso.
 
 La barra queda apagada mientras conduces. Solo se enciende cuando pasa algo que conviene saber.
 
@@ -61,7 +61,7 @@ Todo está en `g923_leds.ini`, comentado en español. Los cambios se aplican al 
 | `direccionales` | 0 = nada, 1 = balizas, 2 = balizas y direccionales (1 LED) |
 | `aviso_crucero` | Destello al activar el control de crucero (1/0) |
 | `animaciones` | Animaciones de contacto, arranque y apagado (1/0) |
-| `anim_contacto`, `anim_arranque`, `anim_apagado` | Cuadros de cada animación: número de LEDs encendidos (0-5) |
+| `anim_contacto`, `anim_arranque`, `anim_apagado` | Cuadros de cada animación: nivel de llenado de cada cuadro (0-5; cada nivel enciende un par de LEDs más) |
 | `intervalo_min_ms` | Tiempo mínimo entre mensajes al volante |
 | `reenvio_ms` | Reenviar el estado aunque no cambie (0 = nunca, recomendado) |
 | `log_nivel` | `error`, `info` o `debug` |
@@ -106,8 +106,8 @@ El G923 Xbox/PC no acepta el comando clásico de LEDs de los G27/G29 (`F8 12 má
 - Interfaz HID: página `0xFF43`, uso `0x0604` (reporte `0x12`, 64 bytes), dispositivo `0xFF`.
 - El plugin pide el índice de `0x807A` a la función raíz (en este volante es el 18).
 - `fn2` lee el estado de la barra: `0` significa apagada. `fn3` con parámetro `2` la enciende.
-- `fn6` con parámetros `[0,1, 0,N, 0,nivel]` (16 bits big endian: mínimo, máximo, valor) enciende exactamente `nivel` LEDs. Un valor por debajo del mínimo (`0`) apaga la barra entera.
-- La barra solo se llena de izquierda a derecha. No se puede encender un LED suelto.
+- `fn6` con parámetros `[0,1, 0,N, 0,nivel]` (16 bits big endian: mínimo, máximo, valor) llena la barra hasta `nivel`: cada nivel enciende un par de LEDs más, desde los extremos hacia el centro. Un valor por debajo del mínimo (`0`) apaga la barra entera.
+- Los 10 LEDs funcionan como 5 pares simétricos y la barra solo se puede llenar, así que no se puede encender un LED suelto.
 
 La interfaz con el juego usa el SDK de telemetría de SCS (versión 1.x). Las declaraciones necesarias están escritas dentro de `src/g923_leds.c`, así que no hace falta descargar el SDK para compilar.
 

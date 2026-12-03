@@ -13,7 +13,7 @@
  *            con min=1 y max=N el valor es el numero exacto de LEDs;
  *            un valor por debajo de min (0) apaga la barra entera.
  *            (con min=0 el valor 0 deja encendido el primer LED)
- * La barra solo se llena desde la izquierda (0..5 LEDs); no hay LEDs sueltos.
+ * Los 10 LEDs van en 5 pares simetricos (niveles 0..5, de los extremos al centro); no hay LEDs sueltos.
  *
  * Uso: la barra esta apagada en reposo y solo se enciende para avisos
  * (freno de mano, combustible, balizas, crucero) y animaciones del motor.

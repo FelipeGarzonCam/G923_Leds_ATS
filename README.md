@@ -2,7 +2,7 @@
 
 English · **[Español](README.es.md)**
 
-A telemetry plugin for **American Truck Simulator** that turns the 5 rev LEDs of the **Logitech G923** wheel into warning lights.
+A telemetry plugin for **American Truck Simulator** that turns the 10 rev LEDs of the **Logitech G923** wheel into warning lights.
 
 The bar stays dark while you drive. It only lights up when something is worth your attention.
 
@@ -64,7 +64,7 @@ Everything is in `g923_leds.ini`. Changes apply when you restart the game. The c
 | `aviso_crucero` | Flash when cruise control is engaged (1/0) |
 | `animaciones` | Ignition, start and stop animations (1/0) |
 | `anim_frame_ms` | Duration of each animation frame |
-| `anim_contacto`, `anim_arranque`, `anim_apagado` | Animation frames for ignition, start and stop: number of lit LEDs (0-5) |
+| `anim_contacto`, `anim_arranque`, `anim_apagado` | Animation frames for ignition, start and stop: fill level of each frame (0-5, each step lights one more pair of LEDs) |
 | `intervalo_min_ms` | Minimum time between messages to the wheel |
 | `reenvio_ms` | Resend the state even when nothing changes (0 = never, recommended) |
 | `log`, `log_nivel`, `log_max_kb` | Log on/off, level (`error`, `info`, `debug`) and maximum size |
@@ -109,8 +109,8 @@ The G923 Xbox/PC doesn't accept the classic G27/G29 LED command (`F8 12 mask`). 
 - HID interface: usage page `0xFF43`, usage `0x0604` (report `0x12`, 64 bytes), device index `0xFF`.
 - The plugin asks the root feature for the index of `0x807A` (18 on this wheel).
 - `fn2` reads the bar state: `0` means off. `fn3` with parameter `2` turns it on.
-- `fn6` with parameters `[0,1, 0,N, 0,level]` (16-bit big endian: minimum, maximum, value) lights exactly `level` LEDs. A value below the minimum (`0`) turns the whole bar off.
-- The bar only fills from left to right. Individual LEDs can't be lit on their own.
+- `fn6` with parameters `[0,1, 0,N, 0,level]` (16-bit big endian: minimum, maximum, value) fills the bar to `level`: each step lights one more pair of LEDs, from the outer ends toward the centre. A value below the minimum (`0`) turns the whole bar off.
+- The 10 LEDs work as 5 mirrored pairs, and the bar can only be filled, so individual LEDs can't be lit on their own.
 
 The game interface uses the SCS telemetry SDK (version 1.x). The declarations it needs are written inside `src/g923_leds.c`, so you don't need to download the SDK to build.
 
