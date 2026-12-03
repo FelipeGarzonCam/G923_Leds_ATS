@@ -1,4 +1,5 @@
-/* Simula el juego: carga g923_leds.dll, le pasa telemetria falsa y la descarga.
+/* SPDX-License-Identifier: MIT - Copyright (c) 2026 FelipeGarzonCam
+ * Simula el juego: carga g923_leds.dll, le pasa telemetria falsa y la descarga.
  * Uso: test_host.exe ruta\g923_leds.dll [segundos_extra]
  */
 #include <windows.h>

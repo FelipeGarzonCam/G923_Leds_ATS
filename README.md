@@ -1,135 +1,121 @@
-# G923 LEDs para American Truck Simulator
+# G923 LEDs for American Truck Simulator
 
-Plugin de telemetría para **American Truck Simulator** que usa los 5 LEDs del volante **Logitech G923** como luces de aviso.
+English · **[Español](README.es.md)**
 
-La barra queda apagada mientras conduces. Solo se enciende cuando pasa algo que conviene saber.
+A telemetry plugin for **American Truck Simulator** that turns the 5 rev LEDs of the **Logitech G923** wheel into warning lights.
 
-> *English summary below.*
+The bar stays dark while you drive. It only lights up when something is worth your attention.
 
-## Qué hace
+## What it does
 
-| Situación | LEDs |
+| Situation | LEDs |
 |---|---|
-| Balizas encendidas (tecla **F**) | La barra entera parpadea al ritmo de las luces del tablero |
-| Aceleras con el freno de mano puesto | Parpadeo de la barra entera |
-| El juego avisa de combustible bajo | Doble destello durante 3 s (no se repite antes de 45 s) |
-| Activas el control de crucero | Dos destellos cortos |
-| Contacto, arranque y apagado del motor | Animaciones: la barra sube, sube y baja, o se vacía |
-| Botón configurable del volante | Apaga o enciende todos los LEDs |
+| Hazard lights on (**F** key) | The whole bar blinks in time with the dashboard lights |
+| Throttle with the parking brake on | The whole bar blinks |
+| The game's low-fuel warning | Double flash for 3 s (not repeated for 45 s) |
+| Cruise control engaged | Two short flashes |
+| Ignition, engine start and engine stop | Animations: the bar fills, fills and empties, or drains |
+| Configurable wheel button | Turns all LEDs off or back on |
 
-Cada aviso se puede desactivar en `g923_leds.ini`.
+Each warning can be turned off in `g923_leds.ini`.
 
-## Compatibilidad
+## Compatibility
 
-| | Estado |
+| | Status |
 |---|---|
-| Logitech **G923 Xbox / PC** (USB `046d:c26e`) | Probado |
-| Logitech G923 PlayStation / PC (`046d:c266`, `046d:c267`) | Sin probar |
-| American Truck Simulator 64 bits | Probado |
-| Euro Truck Simulator 2 64 bits | Debería funcionar (mismo SDK), sin probar |
+| Logitech **G923 Xbox / PC** (USB `046d:c26e`) | Tested |
+| Logitech G923 PlayStation / PC (`046d:c266`, `046d:c267`) | Not tested |
+| American Truck Simulator 64-bit | Tested |
+| Euro Truck Simulator 2 64-bit | Should work (same SDK), not tested |
 
-Logitech G HUB puede seguir abierto. No hace falta ningún otro programa.
+Logitech G HUB can stay open. No other software is needed.
 
-## Instalación
+## Installation
 
-1. Descarga `g923_leds.dll` y `g923_leds.ini` de la sección *Releases*.
-2. Cópialos en la carpeta `plugins` del juego. Si no existe, créala:
+1. Download `g923_leds.dll` and `g923_leds.ini` from the *Releases* section.
+2. Copy both files into the game's `plugins` folder. Create it if it doesn't exist:
    ```
    ...\steamapps\common\American Truck Simulator\bin\win_x64\plugins\
    ```
-3. Abre el juego. Al cargar plugins avisa que hay un plugin de telemetría: acepta.
+3. Start the game. It warns that a telemetry plugin is installed: accept.
 
-Si tienes otro plugin de LEDs para Logitech (por ejemplo uno para G27/G29), quítalo de esa carpeta para que no se peleen por el volante.
+If you have another Logitech LED plugin installed (for example one for the G27/G29), remove it from that folder so the two don't fight over the wheel.
 
-## Configuración
+## Configuration
 
-Todo está en `g923_leds.ini`, comentado en español. Los cambios se aplican al reiniciar el juego.
+Everything is in `g923_leds.ini`. Changes apply when you restart the game. The comments in the file are in Spanish; the table below explains every key.
 
-### Elegir el botón para apagar o encender los LEDs
+### Choosing the button that toggles the LEDs
 
-1. Deja `boton_leds=-1` (modo descubrimiento) y abre el juego.
-2. Pulsa el botón del volante que quieras usar.
-3. Abre `plugins\g923_leds.log` y busca la línea `Boton pulsado: N`.
-4. Pon ese número en `boton_leds=N` y reinicia el juego.
+1. Leave `boton_leds=-1` (discovery mode) and start the game.
+2. Press the wheel button you want to use.
+3. Open `plugins\g923_leds.log` and look for the line `Boton pulsado: N`.
+4. Set `boton_leds=N` and restart the game.
 
-### Opciones
+### Options
 
-| Clave | Qué hace |
+| Key | What it does |
 |---|---|
-| `aviso_freno_mano` | Aviso al acelerar con el freno de mano (1/0) |
-| `aviso_combustible` | Aviso de combustible bajo (1/0), más su duración y pausa |
-| `direccionales` | 0 = nada, 1 = balizas, 2 = balizas y direccionales (1 LED) |
-| `aviso_crucero` | Destello al activar el control de crucero (1/0) |
-| `animaciones` | Animaciones de contacto, arranque y apagado (1/0) |
-| `anim_contacto`, `anim_arranque`, `anim_apagado` | Cuadros de cada animación: número de LEDs encendidos (0-5) |
-| `intervalo_min_ms` | Tiempo mínimo entre mensajes al volante |
-| `reenvio_ms` | Reenviar el estado aunque no cambie (0 = nunca, recomendado) |
-| `log_nivel` | `error`, `info` o `debug` |
+| `boton_leds` | Wheel button that toggles all LEDs (`-1` = discovery mode) |
+| `aviso_freno_mano` | Warning when you accelerate with the parking brake on (1/0) |
+| `aviso_combustible` | Low-fuel warning (1/0) |
+| `aviso_combustible_duracion_s`, `aviso_combustible_pausa_s` | How long the fuel warning lasts, and the minimum time before it repeats |
+| `direccionales` | 0 = nothing, 1 = hazard lights, 2 = hazard lights and turn signals (1 LED) |
+| `aviso_crucero` | Flash when cruise control is engaged (1/0) |
+| `animaciones` | Ignition, start and stop animations (1/0) |
+| `anim_frame_ms` | Duration of each animation frame |
+| `anim_contacto`, `anim_arranque`, `anim_apagado` | Animation frames for ignition, start and stop: number of lit LEDs (0-5) |
+| `intervalo_min_ms` | Minimum time between messages to the wheel |
+| `reenvio_ms` | Resend the state even when nothing changes (0 = never, recommended) |
+| `log`, `log_nivel`, `log_max_kb` | Log on/off, level (`error`, `info`, `debug`) and maximum size |
 
 ## Force feedback
 
-Los mensajes de LEDs del G923 viajan por el mismo canal que el force feedback. Por eso el plugin solo escribe cuando un LED cambia y nunca más de una vez cada 150 ms. Mientras no hay avisos no envía nada. Al cerrar el juego, el log anota cuántos mensajes se enviaron en la sesión.
+On the G923, LED messages travel over the same channel as force feedback. That's why the plugin only writes when a LED actually changes, and never more than once every 150 ms. When there's no warning, it sends nothing at all. When you close the game, the log records how many messages were sent during the session.
 
-Si notas cortes de force feedback, mira si coinciden con un aviso. Pruébalo también sin el plugin para descartar otra causa.
+If you notice force feedback dropouts, check whether they line up with a warning. Also try without the plugin to rule out another cause.
 
-## Problemas
+## Troubleshooting
 
-El plugin escribe un registro en `plugins\g923_leds.log`. Para más detalle pon `log_nivel=debug`.
+The plugin writes a log to `plugins\g923_leds.log`. Set `log_nivel=debug` for more detail.
 
-- **`No se encontro un volante Logitech con LEDs HID++`**: el volante no está conectado, o es un modelo que no usa este protocolo de LEDs.
-- **Los LEDs no se encienden:** abre G HUB y comprueba que el volante aparece. Después reinicia el juego.
+- **`No se encontro un volante Logitech con LEDs HID++`** ("no Logitech wheel with HID++ LEDs found"): the wheel isn't connected, or it's a model that doesn't use this LED protocol.
+- **The LEDs don't light up:** open G HUB and check that the wheel shows up, then restart the game.
 
-## Compilar desde el código
+## Building from source
 
-Hace falta [MinGW-w64](https://www.mingw-w64.org/) (`gcc` en el PATH; por ejemplo el de Strawberry Perl o MSYS2).
+You need [MinGW-w64](https://www.mingw-w64.org/) (`gcc` on the PATH, for example from Strawberry Perl or MSYS2).
 
 ```
 build.bat
 ```
 
-Genera `build\g923_leds.dll` y `build\test_host.exe`.
+This produces `build\g923_leds.dll` and `build\test_host.exe`.
 
-### Probar sin el juego
+### Testing without the game
 
-`test_host.exe` carga el plugin igual que el juego y simula una partida: contacto, arranque, balizas, freno de mano, combustible, crucero y apagado. Así se puede ver la secuencia en el volante sin abrir ATS:
+`test_host.exe` loads the plugin the same way the game does and simulates a drive: ignition, engine start, hazard lights, parking brake, fuel warning, cruise control and engine stop. This lets you watch the sequence on the wheel without starting ATS:
 
 ```
-build\test_host.exe "C:\ruta\completa\build\g923_leds.dll" [segundos_extra]
+build\test_host.exe "C:\full\path\build\g923_leds.dll" [extra_seconds]
 ```
 
-`segundos_extra` deja el plugin cargado al final para probar el botón.
+`extra_seconds` keeps the plugin loaded at the end so you can test the button.
 
-## Cómo funciona (notas técnicas)
+## How it works (technical notes)
 
-El G923 Xbox/PC no acepta el comando clásico de LEDs de los G27/G29 (`F8 12 máscara`). Su barra se controla por **HID++ 2.0**, con la función **`0x807A`** (*rev strip*):
+The G923 Xbox/PC doesn't accept the classic G27/G29 LED command (`F8 12 mask`). Its LED bar is driven through **HID++ 2.0**, feature **`0x807A`** (*rev strip*):
 
-- Interfaz HID: página `0xFF43`, uso `0x0604` (reporte `0x12`, 64 bytes), dispositivo `0xFF`.
-- El plugin pide el índice de `0x807A` a la función raíz (en este volante es el 18).
-- `fn2` lee el estado de la barra: `0` significa apagada. `fn3` con parámetro `2` la enciende.
-- `fn6` con parámetros `[0,1, 0,N, 0,nivel]` (16 bits big endian: mínimo, máximo, valor) enciende exactamente `nivel` LEDs. Un valor por debajo del mínimo (`0`) apaga la barra entera.
-- La barra solo se llena de izquierda a derecha. No se puede encender un LED suelto.
+- HID interface: usage page `0xFF43`, usage `0x0604` (report `0x12`, 64 bytes), device index `0xFF`.
+- The plugin asks the root feature for the index of `0x807A` (18 on this wheel).
+- `fn2` reads the bar state: `0` means off. `fn3` with parameter `2` turns it on.
+- `fn6` with parameters `[0,1, 0,N, 0,level]` (16-bit big endian: minimum, maximum, value) lights exactly `level` LEDs. A value below the minimum (`0`) turns the whole bar off.
+- The bar only fills from left to right. Individual LEDs can't be lit on their own.
 
-La interfaz con el juego usa el SDK de telemetría de SCS (versión 1.x). Las declaraciones necesarias están escritas dentro de `src/g923_leds.c`, así que no hace falta descargar el SDK para compilar.
+The game interface uses the SCS telemetry SDK (version 1.x). The declarations it needs are written inside `src/g923_leds.c`, so you don't need to download the SDK to build.
 
-La documentación del proyecto [logitech-trueforce-linux-driver](https://github.com/mescon/logitech-trueforce-linux-driver) sobre la función `0x807A` fue el punto de partida para el protocolo.
+The documentation of the [logitech-trueforce-linux-driver](https://github.com/mescon/logitech-trueforce-linux-driver) project on feature `0x807A` was the starting point for the protocol.
 
-## Licencia
+## License
 
-Pendiente.
-
----
-
-## English summary
-
-A telemetry plugin for **American Truck Simulator** that turns the 5 LEDs of the **Logitech G923 (Xbox/PC, 046d:c26e)** into warning lights.
-
-The bar stays dark while you drive and lights up only for:
-- hazard lights
-- throttle with the parking brake on
-- the game's low-fuel warning
-- cruise control activation
-- engine ignition, start and stop animations
-
-A configurable wheel button toggles all LEDs. Unlike the G27/G29, the G923 drives its LEDs through HID++ 2.0 feature `0x807A`. The plugin writes only when a LED changes, to avoid interfering with force feedback.
-
-**Install:** copy `g923_leds.dll` and `g923_leds.ini` from *Releases* into `bin\win_x64\plugins\` of the game. All settings are in `g923_leds.ini` (comments in Spanish).
+[MIT](LICENSE) © 2026 FelipeGarzonCam. You can use, modify and redistribute the code as long as you keep the copyright and license notice.

@@ -1,4 +1,7 @@
 /*
+ * SPDX-License-Identifier: MIT
+ * Copyright (c) 2026 FelipeGarzonCam
+ *
  * g923_leds - Plugin de telemetria SCS (ATS / ETS2) para los LEDs de RPM del
  * Logitech G923 (version Xbox/PC, USB 046d:c26e).
  *
